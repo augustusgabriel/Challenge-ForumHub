@@ -2,7 +2,7 @@ package com.augustus.gabriel.ForumHub.reply;
 
 import java.time.LocalDateTime;
 
-import com.augustus.gabriel.ForumHub.thread.Thread;
+import com.augustus.gabriel.ForumHub.topic.Topic;
 import com.augustus.gabriel.ForumHub.user.User;
 
 import jakarta.persistence.Column;
@@ -41,8 +41,8 @@ public class Reply {
     private User author;
 
     @ManyToOne
-    @JoinColumn(name = "thread_id", nullable = false)
-    private Thread thread;
+    @JoinColumn(name = "topic_id", nullable = false)
+    private Topic topic;
 
     @Column(
         name = "created_at",

@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.augustus.gabriel.ForumHub.reply.Reply;
-import com.augustus.gabriel.ForumHub.thread.Thread;
+import com.augustus.gabriel.ForumHub.topic.Topic;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -47,7 +47,7 @@ public class User {
 
     @Builder.Default
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Thread> threads = new HashSet<>();
+    private Set<Topic> topics = new HashSet<>();
 
     @Builder.Default
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)

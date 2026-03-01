@@ -3,7 +3,7 @@ package com.augustus.gabriel.ForumHub.category;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.augustus.gabriel.ForumHub.thread.Thread;
+import com.augustus.gabriel.ForumHub.topic.Topic;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -40,5 +40,5 @@ public class Category {
     @ToString.Exclude
     @Builder.Default
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Thread> relatedThreads = new HashSet<>();
+    private Set<Topic> relatedTopics = new HashSet<>();
 }

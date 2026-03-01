@@ -1,4 +1,4 @@
-package com.augustus.gabriel.ForumHub.thread;
+package com.augustus.gabriel.ForumHub.topic;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -28,13 +28,13 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Entity
-@Table(name = "tb_threads")
+@Table(name = "tb_topics")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Thread {
+public class Topic {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,7 +48,7 @@ public class Thread {
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private ThreadStatus status = ThreadStatus.OPEN;
+    private TopicStatus status = TopicStatus.OPEN;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
@@ -60,7 +60,7 @@ public class Thread {
     private Category category;
 
     @Builder.Default
-    @OneToMany(mappedBy = "thread", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "topic", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Reply> replies = new HashSet<>();
 
     @Column(
