@@ -25,4 +25,11 @@ public class CategoryService {
             throw new DataIntegrityViolationException("This category already exists.");
         }
     }
+
+    public Category findByName(String name){
+        
+        return repository.findByNameIgnoringCase(name).orElseThrow(
+            () -> new RuntimeException("Category not found.")
+        );
+    }
 }
