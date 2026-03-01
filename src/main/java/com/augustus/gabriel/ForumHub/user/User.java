@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Entity
-@Table(name = "TB_Users")
+@Table(name = "tb_users")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

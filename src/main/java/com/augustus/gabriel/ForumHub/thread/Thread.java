@@ -28,7 +28,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Entity
-@Table(name = "TB_Threads")
+@Table(name = "tb_threads")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

@@ -20,7 +20,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "TB_REPLIES")
+@Table(name = "tb_replies")
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
@@ -31,7 +31,7 @@ public class Reply {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
-    private long id;
+    private Long id;
 
     @Column(columnDefinition = "TEXT")
     private String content;

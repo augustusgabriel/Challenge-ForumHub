@@ -21,7 +21,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Entity
-@Table(name = "TB_Categories")
+@Table(name = "tb_categories")
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
