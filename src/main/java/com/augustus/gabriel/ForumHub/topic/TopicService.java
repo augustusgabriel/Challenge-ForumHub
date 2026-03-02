@@ -1,11 +1,16 @@
 package com.augustus.gabriel.ForumHub.topic;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.augustus.gabriel.ForumHub.category.Category;
 import com.augustus.gabriel.ForumHub.category.CategoryService;
 import com.augustus.gabriel.ForumHub.topic.dtos.TopicCreationDto;
+import com.augustus.gabriel.ForumHub.topic.dtos.TopicResponseDto;
 import com.augustus.gabriel.ForumHub.user.User;
 import com.augustus.gabriel.ForumHub.user.UserService;
 
@@ -44,5 +49,35 @@ public class TopicService {
         repository.save(topic);
 
         return topic;
+    }
+
+    public Page<TopicResponseDto> findAll(Pageable pageable){
+
+        Page<Topic> topicsPage = repository.findAllWithAuthorAndCategoryOrdered(pageable);
+
+        return topicsPage.map(
+            topic -> new TopicResponseDto(topic.getTitle(),
+            topic.getContent(),
+            topic.getCreatedAt(),
+            topic.getStatus().name(),
+            topic.getAuthor().getUsername(),
+            topic.getCategory().getName())
+        );
+    }
+
+    public TopicResponseDto findById(Long id){
+
+        Topic topic = repository.findById(id).orElseThrow(
+            () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Topic not found.")
+        );
+
+        return new TopicResponseDto(
+          topic.getTitle(),
+          topic.getContent(),
+          topic.getCreatedAt(),
+          topic.getStatus().name(),
+          topic.getAuthor().getUsername(),
+          topic.getCategory().getName()  
+        );
     }
 }
