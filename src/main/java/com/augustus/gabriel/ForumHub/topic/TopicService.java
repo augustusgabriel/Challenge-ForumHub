@@ -11,6 +11,7 @@ import com.augustus.gabriel.ForumHub.category.Category;
 import com.augustus.gabriel.ForumHub.category.CategoryService;
 import com.augustus.gabriel.ForumHub.topic.dtos.TopicCreationDto;
 import com.augustus.gabriel.ForumHub.topic.dtos.TopicResponseDto;
+import com.augustus.gabriel.ForumHub.topic.dtos.TopicUpdateDto;
 import com.augustus.gabriel.ForumHub.user.User;
 import com.augustus.gabriel.ForumHub.user.UserService;
 
@@ -33,7 +34,7 @@ public class TopicService {
         );
             
         if (exists){
-            throw new DataIntegrityViolationException("Already exists a topic about this subject.");
+            throw new DataIntegrityViolationException("BUSINESS: A topic with the same title and content already exists");
         }
 
         User user = userService.findByUsername(topicDto.authorUsername());
@@ -78,6 +79,30 @@ public class TopicService {
           topic.getStatus().name(),
           topic.getAuthor().getUsername(),
           topic.getCategory().getName()  
+        );
+    }
+
+    @Transactional
+    public void update(Long id, TopicUpdateDto updateDto){
+
+        Topic topic = repository.findById(id).orElseThrow(
+            () -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Topic not found."
+            )
+        );
+
+        Category category = categoryService.findByName(updateDto.categoryName());
+
+        boolean alreadyExists = repository.isDuplicateOf(
+            updateDto.title(), updateDto.content(), id
+        );
+        
+        if (alreadyExists){
+            throw new RuntimeException("BUSINESS: A topic with the same title and content already exists");
+        }
+
+        topic.updateDetails(
+            updateDto.title(), updateDto.content(), category
         );
     }
 }

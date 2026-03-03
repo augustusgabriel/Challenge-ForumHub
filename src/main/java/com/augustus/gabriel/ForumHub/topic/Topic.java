@@ -78,4 +78,27 @@ public class Topic {
         insertable = false
     )
     private LocalDateTime updatedAt;
+
+    public void updateDetails(String newTitle, String newContent, Category newCategory){
+
+        if (this.status == TopicStatus.CLOSED){
+            throw new RuntimeException("Cannot update a closed topic.");
+        }
+
+        if (newTitle == null || newTitle.isBlank()){
+            throw new RuntimeException("Topic title is mandatory.");
+        }
+
+        if (newContent == null || newContent.isBlank()){
+            throw new RuntimeException("Topic content is mandatory.");
+        }
+
+        if (newCategory == null){
+            throw new RuntimeException("Topic category is mandatory.");
+        }
+
+        this.title = newTitle.trim();
+        this.content = newContent.trim();
+        this.category = newCategory;
+    }
 }

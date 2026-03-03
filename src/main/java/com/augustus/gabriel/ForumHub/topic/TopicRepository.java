@@ -19,4 +19,13 @@ public interface TopicRepository extends JpaRepository<Topic, Long>{
     Page<Topic> findAllWithAuthorAndCategoryOrdered(Pageable pageable);
 
     boolean existsByTitleIgnoreCaseAndContentIgnoreCase(String title, String content);
+
+    @Query("""
+        SELECT CASE WHEN COUNT(t) > 0 THEN true ELSE false END
+        FROM Topic t
+        WHERE LOWER(t.title) = LOWER(:title)
+        AND LOWER(t.content) = LOWER(:content)
+        AND t.id <> :id
+    """)
+    boolean isDuplicateOf(String title, String content, Long id);
 }
