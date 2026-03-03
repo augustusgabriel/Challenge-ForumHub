@@ -1,10 +1,12 @@
 package com.augustus.gabriel.ForumHub.user;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.augustus.gabriel.ForumHub.user.dtos.UserCreationDto;
+import com.augustus.gabriel.ForumHub.auth.dtos.RegisterRequestDto;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -12,13 +14,18 @@ import lombok.RequiredArgsConstructor;
 public class UserService {
     
     private final UserRepository repository;
-    private final UserMapper mapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public void create(UserCreationDto dto){
+    @Transactional
+    public void create(RegisterRequestDto dto){
 
         try {
             
-            User user = mapper.fromDto(dto);
+            User user = User.builder()
+                .username(dto.username())
+                .email(dto.email())
+                .password(passwordEncoder.encode(dto.password()))
+                .build();
 
             repository.save(user);
         } catch (DataIntegrityViolationException e) {
