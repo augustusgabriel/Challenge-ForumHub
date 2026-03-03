@@ -105,4 +105,16 @@ public class TopicService {
             updateDto.title(), updateDto.content(), category
         );
     }
+
+    @Transactional
+    public void delete(Long id){
+
+        Topic topic = repository.findById(id).orElseThrow(
+            () -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Topic not found."
+            )
+        );
+
+        repository.delete(topic);
+    }
 }
